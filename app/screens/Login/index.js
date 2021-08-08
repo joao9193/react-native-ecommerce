@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text} from 'react-native';
+import {View, Text, Pressable} from 'react-native';
 import {scale} from 'react-native-size-matters';
 import Container from '../../components/Container';
 import CustomInput from '../../components/CustomInput';
@@ -7,7 +7,7 @@ import CustomButton from '../../components/CustomButton';
 import Label from '../../components/Label';
 import {appColors, shadow} from '../../utils/appColors';
 
-export default function index() {
+export default function index({navigation}) {
   return (
     <Container isScrollable>
       <View
@@ -28,14 +28,16 @@ export default function index() {
             text="Welcome,"
             style={{fontSize: scale(30), fontWeight: '700'}}
           />
-          <Label
-            text="Sign"
-            style={{
-              fontSize: scale(14),
-              fontWeight: '500',
-              color: appColors.primary,
-            }}
-          />
+          <Pressable onPress={()=> navigation.navigate("SignUp")}>
+            <Label
+              text="Sign Up"
+              style={{
+                fontSize: scale(14),
+                fontWeight: '500',
+                color: appColors.primary,
+              }}
+            />
+          </Pressable>
         </View>
         <View style={{paddingVertical: scale(15)}}>
           <Label
@@ -62,7 +64,8 @@ export default function index() {
             value="*******"
           />
         </View>
-        <View
+        <Pressable
+        onPress={()=>navigation.navigate("Verification")}
           style={{
             flexDirection: 'row',
             justifyContent: 'flex-end',
@@ -75,8 +78,8 @@ export default function index() {
               // fontWeight: '500',
             }}
           />
-        </View>
-        <CustomButton  label="Sign in" />
+        </Pressable>
+        <CustomButton label="Sign in" />
       </View>
       <View
         style={{
@@ -93,7 +96,7 @@ export default function index() {
         />
       </View>
       <CustomButton icon="facebook" label="Sign in" unFilled />
-      <CustomButton icon="twitter" label="Sign in"  unFilled />
+      <CustomButton icon="twitter" label="Sign in" unFilled />
     </Container>
   );
 }
